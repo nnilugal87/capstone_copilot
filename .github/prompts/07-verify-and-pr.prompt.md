@@ -1,0 +1,6 @@
+---
+name: verify-and-pr
+agent: agent
+description: Run project checks and prepare a truthful PR description
+---
+Run `npm test` and `npm run docs:check`; inspect their actual results. If any test or check fails, raise a defect in `.github/docs/impl-plan.md` or `.github/docs/PR_DESCRIPTION.md` with an ID, failing check, expected and actual behavior, and relevant output. Fix it within the approved scope, rerun the failed check and relevant suite, and record the retest evidence before closing the defect. Keep unresolved defects open and block verification completion. Use an external tracker only when configured and explicitly approved. Review `.github/docs/PR_DESCRIPTION.md`, `CHANGELOG.md`, and the final diff. Fill every required PR section: Summary (2-3 sentences), Changes Made, Test Evidence copied from real output or a CI link, Known Limitations, and a reviewer checklist. Call out inaccessible Jira criteria and the configured GitLab remote. Do not claim a GitHub PR was published or tests passed unless that occurred.

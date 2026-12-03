@@ -1,0 +1,74 @@
+{
+  "project": {
+    "name": "Fieldnote Market",
+    "type": "Agentic SDLC capstone",
+    "repository": "https://git.epam.com/nagaraj_nilugal/copilot.git",
+    "remote": "GitLab"
+  },
+  "directories": {
+    "agents": ".github/agents",
+    "skills": ".github/skills",
+    "prompts": ".github/prompts",
+    "commands": ".github/prompts",
+    "hooks": ".github/hooks",
+    "rules": ".github/rules",
+    "instructions": ".github/instructions",
+    "lifecycleDocs": ".github/docs",
+    "source": "src",
+    "presentation": "public",
+    "tests": "test"
+  },
+  "lifecycleDocuments": {
+    "requirements": ".github/docs/requirements.md",
+    "architecture": ".github/docs/architecture.md",
+    "designReview": ".github/docs/design-review.md",
+    "implementationPlan": ".github/docs/impl-plan.md",
+    "prDescription": ".github/docs/PR_DESCRIPTION.md",
+    "changelog": "CHANGELOG.md"
+  },
+  "workflow": {
+    "orchestrator": "sdlc-orchestrator",
+    "command": "run-sdlc",
+    "phases": [
+      "requirements",
+      "architecture",
+      "design-review",
+      "implementation-plan",
+      "implementation",
+      "code-review",
+      "verification",
+      "pr-preparation"
+    ],
+    "approvalRequiredBeforePhaseTransition": true,
+    "verificationCommands": [
+      "npm test",
+      "npm run docs:check"
+    ]
+  },
+  "integrations": {
+    "mcpConfiguration": ".mcp.json",
+    "editorMcpConfiguration": ".vscode/mcp.json",
+    "environmentTemplate": ".env.example",
+    "environmentFile": ".env",
+    "git": {
+      "server": "git",
+      "repositoryVariable": "GIT_REPOSITORY_URL"
+    },
+    "jira": {
+      "baseUrlVariable": "JIRA_BASE_URL",
+      "issueUrlVariable": "JIRA_URL"
+    },
+    "confluence": {
+      "baseUrlVariable": "CONFLUENCE_BASE_URL",
+      "pageUrlVariable": "CONFLUENCE_URL"
+    }
+  },
+  "boundaries": {
+    "sms": "simulated and consent-gated",
+    "customerData": "do not add real customer data",
+    "credentials": "never commit credentials",
+    "externalIntegrations": "disabled until explicitly approved",
+    "publishing": "requires explicit approval",
+    "untrustedRendering": "use text APIs rather than HTML injection"
+  }
+}

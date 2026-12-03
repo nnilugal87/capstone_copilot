@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f4f6f1">
+    <title>Fieldnote Market | Order tracking</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="wordmark" href="/" aria-label="Fieldnote Market home">
+        <span class="brand-mark" aria-hidden="true">F</span>
+        <span>fieldnote<span class="wordmark-light"> market</span></span>
+      </a>
+      <div class="topbar-note"><span class="live-dot" aria-hidden="true"></span> The good things are on their way</div>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">A little closer to your door</p>
+        <h1 id="page-title">Your order,<br><em>in good hands.</em></h1>
+        <p class="intro-copy">The freshest update on your delivery, from our market to your doorstep.</p>
+      </section>
+
+      <div class="tracking-layout">
+        <section class="lookup" aria-labelledby="lookup-title">
+          <div class="section-heading">
+            <span class="step-number">01</span>
+            <div>
+              <h2 id="lookup-title">Find your order</h2>
+              <p>Use the details from your confirmation.</p>
+            </div>
+          </div>
+
+          <form id="lookup-form" novalidate>
+            <label for="order-number">Order number</label>
+            <input id="order-number" name="orderNumber" autocomplete="off" maxlength="32" placeholder="ORD-0000" required>
+
+            <label for="email">Email used at checkout</label>
+            <input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com">
+
+            <span class="verification-or">OR</span>
+
+            <label for="lookup-phone">Phone used at checkout</label>
+            <input id="lookup-phone" name="phoneNumber" type="tel" autocomplete="tel" maxlength="16" placeholder="+1 415 555 0123">
+
+            <button class="button button-primary" type="submit">
+              <span>Track my order</span><span aria-hidden="true">↗</span>
+            </button>
+            <p class="form-message" id="lookup-message" role="status" aria-live="polite"></p>
+          </form>
+
+          <div class="sample-order">
+            <div>
+              <span class="sample-label">JUST HERE TO LOOK?</span>
+              <p>Try the market's sample delivery.</p>
+            </div>
+            <button id="sample-button" class="button button-quiet" type="button">Use sample <span aria-hidden="true">→</span></button>
+          </div>
+        </section>
+
+        <section id="order-panel" class="order-panel" aria-labelledby="order-title" hidden>
+          <div class="order-topline">
+            <span class="status-pill"><span class="live-dot" aria-hidden="true"></span><span id="order-status" aria-live="polite" aria-atomic="true">On the move</span></span>
+            <span class="order-reference" id="order-reference"></span>
+          </div>
+          <h2 id="order-title">A fresh little arrival.</h2>
+          <div class="arrival-block">
+            <span class="arrival-label">ESTIMATED ARRIVAL</span>
+            <p id="order-eta">Updating shortly</p>
+            <p class="delivery-date">Date: <time id="order-delivery-date"></time></p>
+            <span class="refresh-note">Last checked <time id="last-updated"></time></span>
+          </div>
+
+          <div id="order-map" class="order-map" role="group" aria-labelledby="map-demo-label" hidden>
+            <span id="map-demo-label" class="arrival-label">FICTIONAL DEMO MAP</span>
+            <strong id="order-map-label"></strong>
+            <span id="order-map-area"></span>
+          </div>
+
+          <div class="journey-heading">
+            <h3>Today's journey</h3>
+            <span>MARKET <span aria-hidden="true">·</span> HOME</span>
+          </div>
+          <ol id="order-timeline" class="timeline"></ol>
+
+          <div class="items-row">
+            <div>
+              <span class="arrival-label">IN YOUR ORDER</span>
+              <ul id="order-items" class="item-list"></ul>
+            </div>
+            <span class="basket-mark" aria-hidden="true">✳</span>
+          </div>
+
+          <section class="sms-section" aria-labelledby="sms-title">
+            <div class="sms-copy">
+              <span class="step-number">02</span>
+              <div>
+                <h3 id="sms-title">A text when things change?</h3>
+                <p>Optional updates for this delivery.</p>
+              </div>
+            </div>
+            <p id="sms-demo-note" class="demo-label">Simulated SMS demo. No real messages are sent.</p>
+            <form id="sms-form" aria-describedby="sms-demo-note" novalidate>
+              <label for="phone-number">Mobile number</label>
+              <div class="phone-row">
+                <input id="phone-number" name="phoneNumber" type="tel" autocomplete="tel" maxlength="16" placeholder="+1 415 555 0123" aria-describedby="sms-phone-hint" required>
+                <button class="button button-secondary" type="submit">Enable texts <span aria-hidden="true">↗</span></button>
+              </div>
+              <p id="sms-phone-hint" class="field-hint">Use international format with a country code, such as +44 20 7946 0958.</p>
+              <label class="consent-row" for="sms-consent">
+                <input id="sms-consent" name="consent" type="checkbox" required>
+                <span>I agree to receive order-status texts. Message and data rates may apply.</span>
+              </label>
+              <p class="form-message" id="sms-message" role="status" aria-live="polite"></p>
+              <button id="sms-stop" class="button button-quiet stop-button" type="button">STOP demo updates</button>
+            </form>
+          </section>
+        </section>
+
+        <section id="empty-panel" class="empty-panel" aria-label="Delivery updates">
+          <div class="route-art" aria-hidden="true">
+            <span class="route-sun"></span>
+            <span class="route-line"></span>
+            <span class="route-pin route-pin-start">F</span>
+            <span class="route-pin route-pin-end">⌂</span>
+            <span class="route-sprig sprig-one">✳</span>
+            <span class="route-sprig sprig-two">✳</span>
+          </div>
+          <p class="empty-kicker">A GOOD THING IS GROWING</p>
+          <p class="empty-copy">Your delivery story will appear here.</p>
+          <span class="empty-coordinate">FICTIONAL ROUTE · NO REAL LOCATION</span>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <span>FIELDNOTE MARKET <span aria-hidden="true">·</span> FRESH FROM OUR NEIGHBORHOOD</span>
+      <span>Demo experience <span aria-hidden="true">·</span> no real messages are sent</span>
+    </footer>
+  </body>
+</html>
